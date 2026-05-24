@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <canvas id="myCanvas" width="520" height="520" style="background-color: antiquewhite;"></canvas>
+    <script>
+         let canvas = document.getElementById("myCanvas")
+         let context = canvas.getContext('2d')
+         context.beginPath();
+         context.moveTo(400, 100)
+          context.quadraticCurveTo(200, 300, 20, 300)
+          context.lineWidth = 3;
+
+          context.strokeStyle = "black";
+          context.stroke()
+
+          context.beginPath()
+          context.moveTo(350, 150)
+          context.quadraticCurveTo(200, 100, 20 ,300)
+          context.lineWidth = 2;
+          context.strokeStyle = 'green'
+          context.stroke()
+
+          context.beginPath()
+          context.moveTo(350, 150)
+          context.quadraticCurveTo(200, 350, 20 ,300)
+          context.lineWidth = 2;
+          context.strokeStyle = 'green'
+          context.stroke()
+          
+          context.beginPath()
+          context.moveTo(310, 180)
+          context.quadraticCurveTo(200, 230, 130 ,210)
+          context.lineWidth = 2;
+          context.strokeStyle = 'green'
+          context.stroke()
+
+          context.beginPath()
+          context.moveTo(90, 253)
+          context.quadraticCurveTo(100, 270, 190 ,257)
+          context.lineWidth = 2;
+          context.strokeStyle = 'green'
+          context.stroke()
+
+          context.beginPath()
+          context.moveTo(140, 290)
+          context.quadraticCurveTo(170, 300, 270 ,210)
+          context.lineWidth = 2;
+          context.strokeStyle = 'green'
+          context.stroke()
+    </script>
+</body>
+</html>

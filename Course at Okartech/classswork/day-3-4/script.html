@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="test_class">class1</div>
+    <div class="test_class">class2</div>
+    <div class="test_class">class3</div>
+    <script>
+        let just1_class = document.querySelector(".test_class");
+        just1_class.innerHTML = "just first";
+        console.log(just1_class)
+
+        let all_class = document.querySelectorAll(".test_class")
+        console.log(all_class)
+    </script>
+</body>
+</html>

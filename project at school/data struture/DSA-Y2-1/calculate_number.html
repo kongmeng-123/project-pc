@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        while (true) {
+            let chose = prompt("Enter 1)plus, 2)minus, 3)mutiply, 4)divide, 0)exit")
+            if (chose === '0') {
+                break
+            }
+            let first_num = parseInt(prompt("Enter first number here:"))
+            let second_num = parseInt(prompt("Enter second number here:"))
+            let sum;
+
+            if (chose == "1") {
+                sum = first_num + second_num
+
+            } else if (chose == "2") {
+                sum = first_num - second_num
+
+            } else if (chose == "3") {
+                sum = first_num * second_num
+
+            } else if (chose == "4") {
+                if (second_num != 0) {
+                    sum = first_num / second_num
+                } else {
+                    alert("can't divide with '0' try again")
+                    continue
+                }
+
+            } else {
+                alert("something wrong try again")
+                continue
+            }
+
+            alert("this is a result : " + sum)
+
+        }
+    </script>
+</body>
+
+</html>

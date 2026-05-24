@@ -1,0 +1,62 @@
+@import "tailwindcss";
+:root{
+  --main-color: rgb(53, 53, 221);
+  --main-hover: rgb(68, 68, 255);
+  --second-color: green;
+  --second-hover: rgb(58, 255, 58);
+  --third-color: red;
+  --third-hover:rgb(255, 77, 77);
+
+}
+
+.dark-mode{
+  background: black;
+  color: white;
+}
+.light-mode{
+  background: white;
+  color: black;
+}
+
+/* background color */
+.b-m-color {
+   background-color: var(--main-color);
+}
+.b-m-color:hover{
+  background-color: var(--main-hover);
+}
+
+.b-s-color {
+   background-color: var(--second-color);
+}
+.b-th-color {
+   background-color: var(--third-color);
+}
+
+/* text color */
+.t-m-color{
+  color: var(--main-color)
+}
+.t-s-color{
+  color: var(--second-color)
+}
+.t-th-color{
+  color: var(--third-color)
+}
+
+
+.home-page{
+  background-image: url("/bg-1.jpg");
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.aboutPage{
+  background-image: url("/bg4.jpg");
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.image-in-about{
+  box-shadow: 0 0 10px red, 0 0 50px red;
+}

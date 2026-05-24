@@ -1,0 +1,43 @@
+<?php 
+include '../../backend/db_connect.php'; 
+
+if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+    $id = $_POST['student_id'];
+    $name = $_POST['fullname'];
+    $nick = $_POST['nickname'];
+    
+    $sql = "INSERT INTO students (student_id, fullname, nickname) VALUES (?, ?, ?)";
+    $stmt = $conn->prepare($sql);
+    $stmt->execute([$id, $name, $nick]);
+    header("Location: dashboard.php");
+}
+?>
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <title>เพิ่มนักเรียน - Kidsgoals</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light p-5">
+    <div class="card shadow mx-auto" style="max-width: 600px;">
+        <div class="card-header bg-primary text-white">เพิ่มนักเรียน</div>
+        <div class="card-body">
+            <form method="POST">
+                <div class="mb-3">
+                    <label>รหัสนักเรียน</label>
+                    <input type="text" name="student_id" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label>ชื่อ-นามสกุล</label>
+                    <input type="text" name="fullname" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label>ชื่อเล่น</label>
+                    <input type="text" name="nickname" class="form-control">
+                </div>
+                <button type="submit" class="btn btn-success w-100">บันทึกข้อมูล</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

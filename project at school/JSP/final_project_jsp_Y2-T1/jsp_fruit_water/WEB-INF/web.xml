@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee" version="5.0">
+
+    <servlet>
+        <servlet-name>DemoUploadHandler</servlet-name>
+        <jsp-file>/admin/addproduct-page/demo.jsp</jsp-file>
+        <multipart-config>
+            <max-file-size>10485760</max-file-size> </multipart-config>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>DemoUploadHandler</servlet-name>
+        <url-pattern>/admin/addproduct-page/demo.jsp</url-pattern>
+    </servlet-mapping>
+
+</web-app>

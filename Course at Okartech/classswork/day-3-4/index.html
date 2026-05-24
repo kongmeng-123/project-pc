@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <input type="range" id="range">
+    <span id="value_range"></span> <br>
+    <span>see you level grade here :</span>
+    <span id="resion"></span>
+
+    <script>
+       let value_r = document.getElementById("range");
+       let show = document.getElementById("value_range");
+       let resion = document.getElementById("resion")
+       show.innerHTML = value_r.value
+       value_r.addEventListener("input", ()=>{
+        show.innerHTML = value_r.value;
+        if(value_r.value > 0 && value_r.value <= 50){
+            resion.innerHTML = "too less your grade"
+            
+        }else if(value_r.value >= 50 && value_r.value <= 70){
+            resion.innerHTML = "your score is better"
+            
+        }else if(value_r.value >= 70 && value_r.value <= 100){
+            resion.innerHTML = "your score is good"
+            
+        }
+       })
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>responsive</title>
+    <link rel="stylesheet" href="../output.css">
+    <style>
+        
+       .menu>li:hover .dropdown{
+        display: flex;
+        flex-direction: column;
+       }
+       .nested-list:hover .nested-dropdown{
+        display: block;
+       }
+       
+    </style>
+</head>
+<body class="w-full">
+
+    <div class="bg-yellow-300 grid gap-4 md:flex sm:grid-cols-2 w-full">
+       <div class="item-child">item1</div>
+       <div class="item-child">item2</div>
+       <div class="item-child">item3</div>
+       <div class="item-child">item4</div>
+       <div class="item-child">item5</div>
+    </div>
+
+    <hr>
+    <ul class="menu mt-10 w-40 ">
+        <li><h1 class="bg-green-300 ">menu list</h1>
+            <ul class="dropdown hidden lg:flex lg:flex-row gap-2 md:flex-col md:flex">
+                <li class="bg-blue-300 ">list1</li>
+                <li class="bg-blue-300 ">list1</li>
+                <li class="bg-blue-300 ">list1</li>
+                <li class="nested-list bg-blue-300 ">list4
+                    <ul class="nested-dropdown w-40 bg-gray-300 hidden">
+                        <li>nested list1</li>
+                        <li>nested list1</li>
+                        <li>nested list1</li>
+                        <li>nested list1</li>
+                    </ul>
+                </li>
+                <li class="bg-blue-300 ">list1</li>
+            </ul>
+        </li>
+    </ul>
+</body>
+</html>

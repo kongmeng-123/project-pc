@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="lo">
+    <head>
+        <meta charset="UTF-8" />
+        <meta content="width=device-width,initial-scale=1" name="viewport" />
+        <title>ຮຽນຮູ້ກ່ຽວກັບ Bootstrap 5</title>
+        <link href="http://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
+        <link href="http://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" rel="stylesheet" />
+        <link href="style.css" rel="stylesheet" />
+    </head>
+    <body>
+        <header>
+            <nav aria-label="First navbar example" class="bg-dark navbar navbar-dark">
+                <div class="container-fluid">
+                    <a class="navbar-brand" href="#">
+                        <i class="fa-regular fa-building text-bg-white"></i>
+                        Nongtang School
+                    </a>
+                    <button class="navbar-toggler" data-bs-toggle="collapse" type="button" aria-controls="navbarsExample01" aria-expanded="false" aria-label="Toggle navigation" data-bs-target="#navbarsExample01">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navbarsExample01">
+                        <form role="search">
+                            <input aria-label="Search" class="form-control" placeholder="Search" type="search" />
+                        </form>
+                    </div>
+                </div>
+            </nav>
+        </header>
+        <main class="main-content" style="height: 92vh">
+            <div class="h-100 align-items-start d-flex w3">
+                <div class="h-100 bg-dark flex-column me-3 nav nav-pills w-25" id="v-pills-tab" aria-orientation="vertical" role="tablist">
+                    <a class="w-100" href="home.html" target="content-frame">
+                        <button class="w-100 nav-link text-start text-white active" data-bs-toggle="pill" type="button" id="menu-dashboard">
+                            <i class="text-white fa-house fa-regular"></i>
+                            Home
+                        </button>
+                    </a>
+                    <a class="w-100" href="student.html" target="content-frame">
+                        <button class="w-100 nav-link text-start text-white" data-bs-toggle="pill" type="button" id="menu-student">
+                            <i class="text-white fa-solid me-1 fa-people-roof"></i>
+                            Student
+                        </button>
+                    </a>
+                    <a class="w-100" href="#">
+                        <button class="w-100 nav-link text-start text-white" data-bs-toggle="pill" type="button">
+                            <i class="text-white fa-solid me-1 fa-book"></i>
+                            Course
+                        </button>
+                    </a>
+                    <a class="w-100" href="#">
+                        <button class="w-100 nav-link text-start text-white" data-bs-toggle="pill" type="button">
+                            <i class="text-white fa-solid me-1 fa-school-circle-check"></i>
+                            Register
+                        </button>
+                    </a>
+                    <a class="w-100" href="#">
+                        <button class="w-100 nav-link text-start text-white" data-bs-toggle="pill" type="button">
+                            <i class="text-white fa-solid me-1 fa-money-bill-1-wave"></i>
+                            Payment
+                        </button>
+                    </a>
+                    <a class="w-100" href="#">
+                        <button class="w-100 nav-link text-start text-white" data-bs-toggle="pill" type="button">
+                            <i class="text-white fa-solid me-1 fa-cloud-bolt"></i>
+                            Story
+                        </button>
+                    </a>
+                </div>
+                <div class="w-100 frame me-3 mt-3" style="height: 96%">
+                    <iframe class="w-100 h-100" frameborder="0" name="content-frame" src="home.html" id="myIframe"></iframe>
+                </div>
+            </div>
+        </main>
+        <script src="http://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+        <script>
+            const iframe = document.getElementById ("myIframe");
+            function updateActiveMenu(url) {
+                document.querySelectorAll(".nav-link").forEach((link) => link.classList.remove("active"));
+                if (url.includes("home.html")) {
+                	document.getElementById("menu-dashboard").classList.add("active");
+                }
+                else if (url.includes("student.html") || url.includes("student_detail.html") || url.includes("add-page.html")) {
+                	document.getElementById("menu-student").classList.add("active");
+                }
+            }
+            iframe.onload = function () {
+                try {
+                    const currentUrl = iframe.contentWindow.location.href;
+                    updateActiveMenu(currentUrl);
+                }
+                catch (e) {
+                    console.error("Cannot read iframe URL:", e);
+                }
+            };
+        </script>
+
+
+    </body>
+</html>

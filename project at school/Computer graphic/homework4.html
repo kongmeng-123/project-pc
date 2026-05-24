@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transforming Canvas Robot</title>
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #f0f0f0;
+      gap: 15px;
+    }
+    .controls {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    canvas {
+      background: #fff;
+      border: 3px solid #333;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="controls">
+    <div>
+      <label>Body Color: </label>
+      <input type="color" id="bodyColor" value="#777777" oninput="update()">
+    </div>
+    <div>
+      <label>Transformation: </label>
+      <input type="range" id="transRange" min="0" max="50" value="0" oninput="update()">
+    </div>
+  </div>
+
+  <canvas id="robotCanvas" width="400" height="500"></canvas>
+
+  <script>
+    const canvas = document.getElementById('robotCanvas');
+    const ctx = canvas.getContext('2d');
+    
+    const colorInput = document.getElementById('bodyColor');
+    const transInput = document.getElementById('transRange');
+
+    function drawRobot() {
+      const color = colorInput.value;
+      const trans = parseInt(transInput.value); // The transformation value (0 to 50)
+
+      // Clear Canvas
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Head (moves up as body grows)
+      ctx.fillStyle = '#999';
+      ctx.fillRect(150, 80 - trans, 100, 80);
+      
+      // Eyes
+      ctx.fillStyle = '#222';
+      ctx.beginPath();
+      ctx.arc(175, 115 - trans, 8, 0, Math.PI * 2);
+      ctx.arc(225, 115 - trans, 8, 0, Math.PI * 2);
+      ctx.fill();
+      
+      // Mouth
+      ctx.fillRect(175, 145 - trans, 50, 5);
+
+      // Antenna
+      ctx.beginPath();
+      ctx.moveTo(200, 80 - trans);
+      ctx.lineTo(200, 50 - trans);
+      ctx.strokeStyle = '#444';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(200, 45 - trans, 5, 0, Math.PI * 2);
+      ctx.fillStyle = 'red';
+      ctx.fill();
+
+      // Body (Grows taller based on transformation)
+      ctx.fillStyle = color;
+      ctx.fillRect(140, 170 - trans, 120, 140 + trans);
+
+      // Arms (Move outward as they transform)
+      ctx.fillStyle = '#555';
+      // Left Arm
+      ctx.fillRect(100 - trans, 180 - trans, 40, 100); 
+      // Right Arm
+      ctx.fillRect(260 + trans, 180 - trans, 40, 100); 
+
+      // Legs
+      ctx.fillStyle = '#666';
+      ctx.fillRect(160, 310, 30, 80); 
+      ctx.fillRect(210, 310, 30, 80); 
+    }
+
+    function update() {
+      drawRobot();
+    }
+
+    // Initial draw
+    drawRobot();
+  </script>
+</body>
+</html>

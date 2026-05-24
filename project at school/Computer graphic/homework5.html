@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animated Canvas Robot</title>
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #f0f0f0;
+      gap: 15px;
+      font-family: sans-serif;
+    }
+    .controls {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      display: flex;
+      gap: 20px;
+    }
+    canvas {
+      background: #fff;
+      border: 3px solid #333;
+      border-radius: 8px;
+    }
+    .label-group { display: flex; flex-direction: column; align-items: center; }
+  </style>
+</head>
+<body>
+
+  <div class="controls">
+    <div class="label-group">
+      <label>Body Color</label>
+      <input type="color" id="bodyColor" value="#777777">
+    </div>
+    <div class="label-group">
+      <label>Dance Speed</label>
+      <input type="range" id="speedRange" min="0" max="10" value="5">
+    </div>
+  </div>
+
+  <canvas id="robotCanvas" width="400" height="450"></canvas>
+
+  <script>
+    const canvas = document.getElementById('robotCanvas');
+    const ctx = canvas.getContext('2d');
+    
+    const colorInput = document.getElementById('bodyColor');
+    const speedInput = document.getElementById('speedRange');
+
+    let angle = 0; // This variable drives the animation
+
+    function animate() {
+      const color = colorInput.value;
+      const speed = parseFloat(speedInput.value) / 100;
+      
+      // Update angle based on speed
+      angle += speed;
+
+      // Calculate movement offsets using Sine waves
+      const armWave = Math.sin(angle * 5) * 20;     // Waves arms up and down
+      const antennaPulse = Math.abs(Math.sin(angle * 10)) * 10; // Pulsing light size
+      const bounce = Math.sin(angle * 3) * 5;      // Subtle body bounce
+
+      // Clear Canvas
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // --- Draw Robot ---
+
+      // Head
+      ctx.fillStyle = '#999';
+      ctx.fillRect(150, 80 + bounce, 100, 80);
+      
+      // Eyes (Blinking logic)
+      const blink = Math.sin(angle * 2) > 0.9 ? 2 : 8; // Blinks occasionally
+      ctx.fillStyle = '#222';
+      ctx.beginPath();
+      ctx.arc(175, 115 + bounce, blink, 0, Math.PI * 2);
+      ctx.arc(225, 115 + bounce, blink, 0, Math.PI * 2);
+      ctx.fill();
+      
+      // Mouth
+      ctx.fillRect(175, 145 + bounce, 50, 5);
+
+      // Antenna
+      ctx.beginPath();
+      ctx.moveTo(200, 80 + bounce);
+      ctx.lineTo(200, 50 + bounce);
+      ctx.strokeStyle = '#444';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      
+      // Pulsing Antenna Light
+      ctx.beginPath();
+      ctx.arc(200, 45 + bounce, 5 + antennaPulse/2, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255, 0, 0, ${0.5 + (antennaPulse/20)})`;
+      ctx.fill();
+
+      // Body
+      ctx.fillStyle = color;
+      ctx.fillRect(140, 170 + bounce, 120, 140);
+
+      // Arms (using armWave to change Y position)
+      ctx.fillStyle = '#555';
+      ctx.fillRect(100, 180 + bounce + armWave, 40, 80); // Left
+      ctx.fillRect(260, 180 + bounce - armWave, 40, 80); // Right (inverse wave)
+
+      // Legs
+      ctx.fillStyle = '#666';
+      ctx.fillRect(160, 310, 30, 80); 
+      ctx.fillRect(210, 310, 30, 80); 
+
+      // Call the next frame
+      requestAnimationFrame(animate);
+    }
+
+    // Start the animation loop
+    animate();
+  </script>
+</body>
+</html>

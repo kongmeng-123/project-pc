@@ -1,0 +1,17 @@
+# OS junk
+.DS_Store
+
+# IDEs
+.vscode/
+.idea/
+
+# Sensitive files
+debug-password.php
+
+# Local configs (if credentials exist)
+config/db.local.php
+config/database.local.php
+
+# Logs
+*.log
+

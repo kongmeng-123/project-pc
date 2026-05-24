@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fighting game</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+    <link rel="icon" href="./favicon.ico" type="image/png">
+    <style>
+      /* ຕັ້ງຄ່າພື້ນຖານ: ໃຊ້ Font ແບບເກມ Retro ແລະ ຈັດວາງ Canvas ໄວ້ກາງຈໍ */
+      * { box-sizing: border-box; font-family: 'Press Start 2P', cursive; }
+      body { margin: 0; background: #1a1a1a; display: flex; align-items: center; justify-content: center; height: 100vh; overflow: hidden; color: white; }
+      
+      /* ກອບຂອງເກມ */
+      #game-wrapper { position: relative; width: 1024px; height: 576px; border: 4px solid #333; box-shadow: 0 0 20px rgba(0,0,0,0.5); background: #000; }
+      
+      canvas { display: block; }
+
+      /* ຕົກແຕ່ງໜ້າເມນູ (Overlay) ໃຫ້ທັບຢູ່ເທິງ Canvas */
+      #start-overlay, #tutorial-overlay {
+        position: absolute; inset: 0; background: rgba(0,0,0,0.95);
+        display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 10;
+        text-align: center;
+      }
+      
+      #tutorial-overlay { display: none; padding: 40px; }
+
+      /* ປຸ່ມຕ່າງໆໃນເມນູ */
+      .menu-btn {
+        padding: 15px 30px; font-size: 16px; border: none; cursor: pointer;
+        transition: transform 0.1s; margin: 10px; min-width: 250px;
+      }
+      
+      #start-button { background: #4ade80; color: #000; }
+      #how-to-btn { background: #3b82f6; color: #fff; }
+      #back-btn { background: #f87171; color: #fff; margin-top: 30px; }
+
+      .menu-btn:active { transform: scale(0.95); }
+
+      /* ຈັດຮູບແບບບ່ອນສະແດງວິທີຫຼິ້ນ */
+      .tutorial-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 20px; }
+      .key-cap { color: #fff; background: #444; padding: 2px 8px; border-radius: 4px; border-bottom: 3px solid #000; }
+
+      /* UI ສ່ວນເທິງ: ແຖບເລືອດ ແລະ ເວລາ */
+      #ui-layer {
+        position: absolute; top: 0; width: 100%; padding: 20px;
+        display: flex; align-items: center; justify-content: space-between; pointer-events: none;
+      }
+
+      .health-bar-container { width: 400px; height: 30px; background: #b91c1c; border: 4px solid #fff; position: relative; }
+      #playerHealth, #enemyHealth { position: absolute; height: 100%; width: 100%; background: #4ade80; transition: width 0.3s; }
+      #enemyHealth { right: 0; }
+      #timer { font-size: 30px; width: 100px; text-align: center; }
+
+      /* ຂໍ້ຄວາມແຈ້ງເຕືອນເມື່ອຈົບເກມ */
+      #displayText {
+        position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
+        font-size: 40px; color: white; text-shadow: 4px 4px #000; pointer-events: none;
+        flex-direction: column; gap: 20px;
+      }
+      #developer{
+        display: none;
+        position: absolute;
+        text-align: center;
+        width: 100%;
+        height: 100%;
+        background-color: #000;
+        z-index: 2;
+        padding: 80px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="game-wrapper">
+      <div id="start-overlay">
+        <h1 style="color: #4ade80; font-size: 40px; margin-bottom: 40px;">SWORD FIGHTER</h1>
+        <button id="start-button" class="menu-btn">START GAME</button>
+        <button id="how-to-btn" class="menu-btn">HOW TO PLAY</button>
+        <button class="menu-btn" id="see_dev">DEVELOP BY</button>
+        <p style="margin-top: 20px; font-size: 10px; color: #aaa;">DUEL TO THE DEATH</p>
+      </div>
+
+      <div id="tutorial-overlay">
+        <h2 style="color: #3b82f6;">HOW TO PLAY</h2>
+        <div class="tutorial-grid">
+          <div class="player-guide">
+            <h3 style="color: #4ade80;">PLAYER 1</h3>
+            <div class="key-info"><span class="key-cap">A</span> <span class="key-cap">D</span> - MOVE</div>
+            <div class="key-info"><span class="key-cap">W</span> - JUMP</div>
+            <div class="key-info"><span class="key-cap">SPACE</span> - ATTACK</div>
+          </div>
+          <div class="player-guide">
+            <h3 style="color: #f87171;">PLAYER 2</h3>
+            <div class="key-info"><span class="key-cap">←</span> <span class="key-cap">→</span> - MOVE</div>
+            <div class="key-info"><span class="key-cap">↑</span> - JUMP</div>
+            <div class="key-info"><span class="key-cap">ENTER</span> - ATTACK</div>
+          </div>
+        </div>
+        <button id="back-btn" class="menu-btn">BACK TO MENU</button>
+      </div>
+
+      <div id="developer">
+        <h2 style="color: #3b82f6;">DEVELOP BY</h2>
+        
+          <div class="player-guide" style="text-align: center; margin-top: 100px;">
+            <h3 style="color: #4ade80;">KONGMENG THOR</h3>
+            <h3 style="color: #4ade80;">CHEER HER</h3>
+            <h4><b>CLASS: 2CW2</b></h4>
+          </div>
+          
+        <button id="back-btn1" class="menu-btn">BACK TO MENU</button>
+      </div>
+
+      <div id="ui-layer">
+        <div class="health-bar-container"><div id="playerHealth"></div></div>
+        <div id="timer">60</div>
+        <div class="health-bar-container"><div id="enemyHealth"></div></div>
+      </div>
+
+      <div id="displayText">
+        <span>TIE</span>
+        <button onclick="location.reload()" style="font-size: 14px; padding: 10px; background: white; cursor: pointer; pointer-events: all;">REMATCH?</button>
+      </div>
+      <canvas id="gameCanvas"></canvas>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/gsap.min.js"></script>
+    <script>
+      // ຕັ້ງຄ່າສຽງເພງພື້ນຫຼັງ
+      const bgMusic = new Audio();
+      bgMusic.src = 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3';
+      bgMusic.loop = true;
+      bgMusic.volume = 0.3;
+
+      // ລະບົບສ້າງສຽງ Effect (SFX) ດ້ວຍ Web Audio API
+      const AudioEngine = {
+        ctx: null,
+        init() { this.ctx = new (window.AudioContext || window.webkitAudioContext)(); },
+        playSFX(freq, type, duration) {
+          if (!this.ctx) return;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(0.01, this.ctx.currentTime + duration);
+          gain.gain.setValueAtTime(0.1, this.ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, this.ctx.currentTime + duration);
+          osc.connect(gain); gain.connect(this.ctx.destination);
+          osc.start(); osc.stop(this.ctx.currentTime + duration);
+        }
+      };
+
+      const canvas = document.querySelector("#gameCanvas");
+      const c = canvas.getContext("2d");
+      canvas.width = 1024;
+      canvas.height = 576;
+      const gravity = 0.7; // ຄ່າແຮງດຶງດູດ
+
+      // ຮູບພາບ SVG ຂອງຕົວລະຄອນ (Player 1 & Player 2)
+      const playerImg = new Image();
+      playerImg.src = "data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='150' viewBox='0 0 60 150'%3E%3Crect x='15' y='40' width='30' height='100' fill='%234ade80'/%3E%3Ccircle cx='30' cy='25' r='20' fill='%234ade80'/%3E%3Crect x='45' y='60' width='5' height='60' fill='silver'/%3E%3Crect x='40' y='110' width='15' height='5' fill='%23555'/%3E%3C/svg%3E";
+
+      const enemyImg = new Image();
+      enemyImg.src = "data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='150' viewBox='0 0 60 150'%3E%3Crect x='15' y='40' width='30' height='100' fill='%23f87171'/%3E%3Ccircle cx='30' cy='25' r='20' fill='%23f87171'/%3E%3Crect x='10' y='60' width='5' height='60' fill='silver'/%3E%3Crect x='5' y='110' width='15' height='5' fill='%23555'/%3E%3C/svg%3E";
+
+      // Class ຫຼັກສຳລັບສ້າງຕົວລະຄອນ ແລະ ຈັດການການເຄື່ອນໄຫວ
+      class Sprite {
+        constructor({ position, velocity, image, offset = { x: 0, y: 0 } }) {
+          this.position = position; // ຕຳແໜ່ງ X, Y
+          this.velocity = velocity; // ຄວາມໄວການເຄື່ອນທີ່
+          this.width = 60; this.height = 150;
+          this.image = image;
+          this.lastKey;
+          // ກ່ອງໂຈມຕີ (Attack Box)
+          this.attackBox = { position: { x: this.position.x, y: this.position.y }, offset, width: 150, height: 50 };
+          this.isAttacking = false;
+          this.health = 100;
+          this.dead = false;
+          this.deathRotation = 0;
+        }
+
+        // ຟັງຊັນແຕ້ມຕົວລະຄອນລົງ Canvas
+        draw() {
+          c.save();
+          if (this.dead) { // ຖ້າຕາຍ ໃຫ້ໝູນຕົວລະຄອນລົ້ມລົງ
+            c.translate(this.position.x + this.width / 2, this.position.y + this.height);
+            c.rotate(this.deathRotation * (Math.PI / 180));
+            c.translate(-(this.position.x + this.width / 2), -(this.position.y + this.height));
+          }
+          c.drawImage(this.image, this.position.x, this.position.y, this.width, this.height);
+          
+          // ແຕ້ມແສງດາບເວລາໂຈມຕີ
+          if (this.isAttacking && !this.dead) {
+            c.fillStyle = "rgba(255, 255, 255, 0.7)";
+            const swingX = this.attackBox.offset.x >= 0 ? this.position.x + this.width : this.position.x - 90;
+            c.fillRect(swingX, this.position.y + 40, 90, 10);
+          }
+          c.restore();
+        }
+
+        // ອັບເດດຕຳແໜ່ງ ແລະ ຟີຊິກໃນແຕ່ລະ Frame
+        update() {
+          this.draw();
+          if (this.dead) {
+            if (this.deathRotation < 90) this.deathRotation += 5;
+            return; 
+          }
+          this.attackBox.position.x = this.position.x + this.attackBox.offset.x;
+          this.attackBox.position.y = this.position.y + 20;
+          
+          this.position.x += this.velocity.x;
+          this.position.y += this.velocity.y;
+
+          // ກວດສອບພື້ນດິນ (Gravity logic)
+          if (this.position.y + this.height + this.velocity.y >= canvas.height - 90) {
+            this.velocity.y = 0;
+            this.position.y = canvas.height - 90 - this.height;
+          } else this.velocity.y += gravity;
+
+          // ບໍ່ໃຫ້ອອກນອກຂອບຈໍ
+          if (this.position.x < 0) this.position.x = 0;
+          if (this.position.x + this.width > canvas.width) this.position.x = canvas.width - this.width;
+        }
+
+        // ຟັງຊັນຟັນດາບ
+        attack() {
+          if (this.dead) return;
+          this.isAttacking = true;
+          AudioEngine.playSFX(200, "square", 0.05); // ສຽງຟັນ
+          setTimeout(() => { this.isAttacking = false; }, 150);
+        }
+      }
+
+      // ສ້າງ Object ຜູ້ຫຼິ້ນ ແລະ ສັດຕູ
+      const player = new Sprite({ position: { x: 150, y: 0 }, velocity: { x: 0, y: 0 }, offset: { x: 0, y: 0 }, image: playerImg });
+      const enemy = new Sprite({ position: { x: 800, y: 0 }, velocity: { x: 0, y: 0 }, offset: { x: -90, y: 0 }, image: enemyImg });
+      
+      const keys = { a: { pressed: false }, d: { pressed: false }, ArrowRight: { pressed: false }, ArrowLeft: { pressed: false } };
+      let gameStarted = false, gameOver = false, timer = 60, timerId;
+
+      // ຟັງຊັນກວດສອບການຕຳກັນຂອງກ່ອງໂຈມຕີ
+      function rectangularCollision({ rectangle1, rectangle2 }) {
+        return (
+          rectangle1.attackBox.position.x + rectangle1.attackBox.width >= rectangle2.position.x &&
+          rectangle1.attackBox.position.x <= rectangle2.position.x + rectangle2.width &&
+          rectangle1.attackBox.position.y + rectangle1.attackBox.height >= rectangle2.position.y &&
+          rectangle1.attackBox.position.y <= rectangle2.position.y + rectangle2.height
+        );
+      }
+
+      // ຕັດສິນຜູ້ຊະນະ
+      function determineWinner() {
+        if (gameOver) return;
+        gameOver = true; clearTimeout(timerId);
+        const display = document.querySelector("#displayText");
+        display.style.display = "flex";
+        if (player.health === enemy.health) display.querySelector("span").innerHTML = "TIE";
+        else if (player.health > enemy.health) { display.querySelector("span").innerHTML = "P1 WINS"; enemy.dead = true; }
+        else { display.querySelector("span").innerHTML = "P2 WINS"; player.dead = true; }
+        bgMusic.pause();
+      }
+
+      // ລະບົບຈັບເວລາຖອຍຫຼັງ
+      function decreaseTimer() {
+        if (timer > 0) {
+          timerId = setTimeout(decreaseTimer, 1000);
+          timer--; document.querySelector("#timer").innerHTML = timer;
+        } else determineWinner();
+      }
+
+      // Loop ຫຼັກຂອງເກມ (ເຮັດວຽກ 60 ເທື່ອຕໍ່ວິນາທີ)
+      function animate() {
+        window.requestAnimationFrame(animate);
+        c.fillStyle = '#111'; c.fillRect(0, 0, canvas.width, canvas.height); // ລ້າງ Canvas
+        c.fillStyle = '#333'; c.fillRect(0, canvas.height - 90, canvas.width, 90); // ແຕ້ມພື້ນ
+        
+        player.update(); enemy.update();
+
+        if (gameOver) { player.velocity.x = 0; enemy.velocity.x = 0; return; }
+
+        // ຈັດການການເຄື່ອນທີ່ Player 1
+        player.velocity.x = 0;
+        if (keys.a.pressed && player.lastKey === "a") { player.velocity.x = -5; player.attackBox.offset.x = -90; }
+        else if (keys.d.pressed && player.lastKey === "d") { player.velocity.x = 5; player.attackBox.offset.x = 0; }
+
+        // ຈັດການການເຄື່ອນທີ່ Player 2
+        enemy.velocity.x = 0;
+        if (keys.ArrowLeft.pressed && enemy.lastKey === "ArrowLeft") { enemy.velocity.x = -5; enemy.attackBox.offset.x = -90; }
+        else if (keys.ArrowRight.pressed && enemy.lastKey === "ArrowRight") { enemy.velocity.x = 5; enemy.attackBox.offset.x = 0; }
+
+        // ກວດສອບວ່າໃຜຟັນຖືກໃຜ
+        if (rectangularCollision({ rectangle1: player, rectangle2: enemy }) && player.isAttacking) {
+          player.isAttacking = false; enemy.health -= 20;
+          AudioEngine.playSFX(100, "sawtooth", 0.2);
+          document.querySelector("#enemyHealth").style.width = Math.max(0, enemy.health) + "%";
+        }
+        if (rectangularCollision({ rectangle1: enemy, rectangle2: player }) && enemy.isAttacking) {
+          enemy.isAttacking = false; player.health -= 20;
+          AudioEngine.playSFX(100, "sawtooth", 0.2);
+          document.querySelector("#playerHealth").style.width = Math.max(0, player.health) + "%";
+        }
+        
+        // ຈົບເກມເມື່ອເລືອດໝົດ
+        if (enemy.health <= 0 || player.health <= 0) determineWinner();
+      }
+
+      // ປຸ່ມກົດເລີ່ມເກມ
+      document.querySelector("#start-button").addEventListener("click", () => {
+        document.querySelector("#start-overlay").style.display = "none";
+        AudioEngine.init(); bgMusic.play(); gameStarted = true; decreaseTimer(); animate();
+      });
+
+      // ປຸ່ມເບິ່ງວິທີຫຼິ້ນ
+      document.querySelector("#how-to-btn").addEventListener("click", () => {
+        document.querySelector("#start-overlay").style.display = "none";
+        document.querySelector("#tutorial-overlay").style.display = "flex";
+      });
+
+      document.querySelector("#back-btn").addEventListener("click", () => {
+        document.querySelector("#tutorial-overlay").style.display = "none";
+        document.querySelector("#start-overlay").style.display = "flex";
+      });
+
+      // ປຸ່ມເບິ່ງວິທີຫຼິ້ນ
+      document.querySelector("#see_dev").addEventListener("click", () => {
+        document.querySelector("#start-overlay").style.display = "none";
+        document.querySelector("#developer").style.display = "block";
+      });
+
+      document.querySelector("#back-btn1").addEventListener("click", () => {
+        document.querySelector("#developer").style.display = "none";
+        document.querySelector("#start-overlay").style.display = "flex";
+      });
+
+      // ຮັບຄຳສັ່ງຈາກແປ້ນພິມ (KeyDown)
+      window.addEventListener("keydown", (event) => {
+        if (!gameStarted || gameOver) return;
+        switch (event.key) {
+          case "d": keys.d.pressed = true; player.lastKey = "d"; break;
+          case "a": keys.a.pressed = true; player.lastKey = "a"; break;
+          case "w": if (player.velocity.y === 0) player.velocity.y = -20; break;
+          case " ": player.attack(); break;
+          case "ArrowRight": keys.ArrowRight.pressed = true; enemy.lastKey = "ArrowRight"; break;
+          case "ArrowLeft": keys.ArrowLeft.pressed = true; enemy.lastKey = "ArrowLeft"; break;
+          case "ArrowUp": if (enemy.velocity.y === 0) enemy.velocity.y = -20; break;
+          case "Enter": enemy.attack(); break;
+        }
+      });
+
+      // ຢຸດການເຄື່ອນທີ່ເມື່ອປ່ອຍປຸ່ມ (KeyUp)
+      window.addEventListener("keyup", (event) => {
+        switch (event.key) {
+          case "d": keys.d.pressed = false; break;
+          case "a": keys.a.pressed = false; break;
+          case "ArrowRight": keys.ArrowRight.pressed = false; break;
+          case "ArrowLeft": keys.ArrowLeft.pressed = false; break;
+        }
+      });
+    </script>
+  </body>
+</html>

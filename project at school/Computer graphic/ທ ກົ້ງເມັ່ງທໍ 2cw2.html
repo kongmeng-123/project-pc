@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Canvas Robot</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #f0f0f0;
+    }
+    canvas {
+      background: #fff;
+      border: 2px solid #333;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="robotCanvas" width="300" height="400"></canvas>
+
+  <script>
+    const canvas = document.getElementById('robotCanvas');
+    const ctx = canvas.getContext('2d');
+
+    // Head
+    ctx.fillStyle = '#999';
+    ctx.fillRect(100, 50, 100, 80);
+    // Eyes
+    ctx.fillStyle = '#222';
+    ctx.beginPath();
+    ctx.arc(125, 85, 8, 0, Math.PI * 2);
+    ctx.arc(175, 85, 8, 0, Math.PI * 2);
+    ctx.fill();
+    // Mouth
+    ctx.fillRect(125, 115, 50, 5);
+
+    // Antenna
+    ctx.beginPath();
+    ctx.moveTo(150, 50);
+    ctx.lineTo(150, 30);
+    ctx.strokeStyle = '#444';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(150, 25, 5, 0, Math.PI * 2);
+    ctx.fillStyle = 'red';
+    ctx.fill();
+
+    // Body
+    ctx.fillStyle = '#777';
+    ctx.fillRect(90, 140, 120, 140);
+
+    // Arms
+    ctx.fillStyle = '#555';
+    ctx.fillRect(50, 150, 40, 100); // left arm
+    ctx.fillRect(210, 150, 40, 100); // right arm
+
+    // Legs
+    ctx.fillStyle = '#666';
+    ctx.fillRect(110, 280, 30, 80); // left leg
+    ctx.fillRect(160, 280, 30, 80); // right leg
+  </script>
+</body>
+</html>

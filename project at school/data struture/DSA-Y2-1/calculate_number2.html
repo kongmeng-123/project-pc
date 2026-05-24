@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+</body>
+<script>
+    function plus(num1, num2) {
+        return num1 + num2
+    }
+    function minus(num1, num2) {
+        return num1 - num2
+    }
+    function mutiply(num1, num2) {
+        return num1 * num2
+    }
+    function divide(num1, num2) {
+        return num1 / num2
+    }
+    function main() {
+
+        while (true) {
+            let chose = prompt("Enter 1)plus, 2)minus, 3)mutiply, 4)divide, 0)exit");
+            if (chose == "0") {
+                break
+            }
+            let num1 = prompt("Enter first number:");
+            let num2 = prompt("Enter second number;");
+            let sum;
+            if (chose == "1") {
+                sum = plus(num1, num2)
+            } else if (chose == "2") {
+                sum = minus(num1, num2)
+            } else if (chose == "3") {
+                sum = mutiply(num1, num2)
+            } else if (chose == "4") {
+                if (num2 != 0) {
+                    sum = divide(num1, num2)
+                } else {
+                    alert("can't divide with '0'")
+                    continue
+                }
+            } else {
+                alert("something wrong try again!")
+                continue
+            }
+            alert("this is a result : " + sum)
+        }
+    }
+    main()
+
+</script>
+
+</html>

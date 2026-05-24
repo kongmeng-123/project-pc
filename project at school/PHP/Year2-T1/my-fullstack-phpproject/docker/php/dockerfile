@@ -1,0 +1,25 @@
+# 1. ใช้ Base Image ที่เป็น PHP 8.2 แบบ FPM (FastCGI Process Manager)
+FROM php:8.2-fpm
+
+# 2. ติดตั้ง System Dependencies ที่จำเป็น (เช่น libpng สำหรับจัดการรูปภาพ)
+RUN apt-get update && apt-get install -y \
+    libpng-dev \
+    libjpeg-dev \
+    libfreetype6-dev \
+    zip \
+    unzip \
+    git \
+    curl
+
+# 3. ติดตั้ง PHP Extensions ที่จำเป็นสำหรับการทำ Web App
+# pdo_mysql และ mysqli คือตัวที่ใช้เชื่อมกับฐานข้อมูล MySQL
+RUN docker-php-ext-install pdo pdo_mysql mysqli gd
+
+# 4. ตั้งค่า Working Directory ใน Container
+WORKDIR /var/www/backend
+
+# 5. (ทางเลือก) ติดตั้ง Composer หากต้องการจัดการ Library
+COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
+
+# 6. เปิดพอร์ต 9000 (เป็นพอร์ตมาตรฐานของ PHP-FPM)
+EXPOSE 9000

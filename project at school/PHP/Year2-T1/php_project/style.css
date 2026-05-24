@@ -1,0 +1,8 @@
+.main-content>div>div>a{
+   display: block;
+   text-decoration: none;
+   width: 100%;
+}
+.main-content>div>div>a>btuton{
+   width: 100%;
+}

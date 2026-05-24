@@ -1,0 +1,10 @@
+input{
+    height: 80px;
+    width: 100%;
+    border-radius: 10px;
+    border: none;
+    padding: 5px;
+    text-align: right;
+    font-size: large;
+
+}

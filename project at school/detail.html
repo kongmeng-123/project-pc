@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Page</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="back-btn">←</a>
+        <h1>ສະຖານທີ່</h1>
+    </nav>
+
+    <div class="container detail-view">
+        <div class="explanation">
+            <p>ນີ້ແມ່ນລາຍລະອຽດຂອງສະຖານທີ່ທີ່ທ່ານເລືອກ. ວັດທະນະທຳ ແລະ ປະຫວັດສາດຂອງພະທາດຫຼວງແມ່ນມີຄວາມສຳຄັນຫຼາຍ.</p>
+        </div>
+        
+        <div class="image-center">
+            <img src="https://www.nationsonline.org/gallery/Laos/Pha-That-Luang-Vientiane.jpg" alt="Pha That Luang Large">
+        </div>
+    </div>
+    <style>
+        /* General Styles */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f4f4f4;
+}
+
+/* Nav Bar */
+.navbar {
+    background-color: #6294b6; /* Light blue from image */
+    color: white;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+}
+
+.navbar h1 {
+    margin: 0;
+    font-size: 1.2rem;
+    flex-grow: 1;
+}
+
+.back-btn {
+    color: white;
+    text-decoration: none;
+    font-size: 1.5rem;
+    margin-right: 15px;
+}
+
+/* Container */
+.container {
+    padding: 10px;
+}
+
+/* List Item (Home Page) */
+.list-item {
+    display: flex;
+    background: #e67e61; /* Orange/Red background from image */
+    padding: 10px;
+    border-radius: 4px;
+    text-decoration: none;
+    color: white;
+    align-items: center;
+}
+
+.list-item img {
+    width: 80px;
+    height: 60px;
+    object-fit: cover;
+    margin-right: 15px;
+}
+
+/* Detail View (Right Page) */
+.explanation {
+    background: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 4px;
+    line-height: 1.6;
+}
+
+.image-center {
+    display: flex;
+    justify-content: center;
+}
+
+.image-center img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid #ccc;
+}
+    </style>
+</body>
+</html>

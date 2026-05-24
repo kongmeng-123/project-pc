@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body{
+            background-color:aliceblue;
+        }
+        header{
+            height: 200px;
+            background-color: rgb(0, 0, 0);
+            color: white;
+            padding: 50px;
+        }
+        main{
+            width: 100%;
+            position: relative;
+
+        }
+        form{
+            height: 70vh;
+            max-width: 800px;
+            background-color: rgb(213, 213, 213);
+            padding: 20px;
+            margin: auto;
+            position: absolute;
+            left: 50%;
+            top: -80px;
+            translate: -50%;
+            box-shadow: 5px 5px 5px ;
+            border-radius: 5px;
+        }
+        form>h3{
+            margin-bottom: 30px;
+        }
+        input{
+            height: 30px;
+            padding: 0 5px;
+        }
+        textarea{
+            width: 100%;
+            height: 200px;
+            padding: 5px;
+            /* margin-bottom: 50px; */
+        }
+        button{
+            height: 30px;
+            width: 100px;
+            background-color: rgb(0, 0, 0);
+            margin-left: 50%;
+            color: white;
+            translate: -50%;
+            margin-top: 80px;
+            border-radius: 10px;
+            border: 1px solid white;
+            box-shadow: inherit;
+            
+        }
+        button:hover{
+           background-color: rgb(59, 59, 59);
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Contact Us</h1>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Eligendi, modi.</p>
+    </header>
+    <main>
+        <form action="#">
+            <h3>Send us message</h3>
+            <label for="name">Fulname :</label>
+            <input type="text" id="name">
+            <label for="email">Email :</label>
+            <input type="email" id="email"><br>
+            <label for="message">Message</label><br>
+            <textarea name="message" id="message"></textarea>
+            <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Dolor, sunt?</p>
+            <button type="submit" onclick="Alert_user()">Submit</button>
+        </form>
+    </main>
+    <script src="script.js"></script>
+</body>
+
+</html>

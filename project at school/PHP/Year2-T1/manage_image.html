@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ອັບໂຫລດ ແລະ ຖ່າຍຮູບພາບ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e8f5e9 0%, #f1f8e9 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #333;
+            font-size: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .camera-icon {
+            font-size: 36px;
+        }
+
+        .upload-section {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #c3e6cb;
+        }
+
+        .upload-controls {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .file-input-wrapper {
+            position: relative;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        input[type="file"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            background: #f8f9fa;
+        }
+
+        input[type="file"]:hover {
+            border-color: #007bff;
+        }
+
+        .upload-button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 40px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 2px 8px rgba(0,123,255,0.3);
+        }
+
+        .upload-button:hover {
+            background: #0056b3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,123,255,0.4);
+        }
+
+        .upload-button:active {
+            transform: translateY(0);
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .image-card {
+            background: white;
+            border-radius: 12px;
+            padding: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .image-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .image-wrapper {
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+            border-radius: 8px;
+            background: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .image-name {
+            margin-top: 12px;
+            font-size: 14px;
+            color: #555;
+            text-align: center;
+            word-break: break-all;
+        }
+
+        .delete-button {
+            width: 100%;
+            margin-top: 10px;
+            padding: 8px;
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+
+        .delete-button:hover {
+            background: #c82333;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+            font-size: 18px;
+        }
+
+        @media (max-width: 768px) {
+            .upload-controls {
+                flex-direction: column;
+            }
+
+            .upload-button {
+                width: 100%;
+            }
+
+            .gallery {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>
+                <span class="camera-icon">📷</span>
+                ອັບໂຫລດ ແລະ ຖ່າຍຮູບພາບ
+            </h1>
+        </div>
+
+        <div class="upload-section">
+            <div class="success-message">
+                ອັບໂຫລດຮູບພາບສຳເລັດແລ້ວ!
+            </div>
+            
+            <div class="upload-controls">
+                <div class="file-input-wrapper">
+                    <input type="file" id="fileInput" accept="image/*" multiple>
+                </div>
+                <button class="upload-button" onclick="uploadImages()">ອັບໂຫລດ</button>
+            </div>
+        </div>
+
+        <div id="gallery" class="gallery">
+            <div class="empty-state">ກະລຸນາເລືອກຮູບພາບເພື່ອອັບໂຫລດ</div>
+        </div>
+    </div>
+
+    <script>
+        let images = [];
+
+        function uploadImages() {
+            const fileInput = document.getElementById('fileInput');
+            const files = fileInput.files;
+
+            if (files.length === 0) {
+                alert('ກະລຸນາເລືອກຮູບພາບກ່ອນ!');
+                return;
+            }
+
+            for (let i = 0; i < files.length; i++) {
+                const file = files[i];
+                const reader = new FileReader();
+
+                reader.onload = function(e) {
+                    images.push({
+                        name: file.name,
+                        data: e.target.result,
+                        id: Date.now() + i
+                    });
+                    displayGallery();
+                };
+
+                reader.readAsDataURL(file);
+            }
+
+            fileInput.value = '';
+        }
+
+        function displayGallery() {
+            const gallery = document.getElementById('gallery');
+
+            if (images.length === 0) {
+                gallery.innerHTML = '<div class="empty-state">ກະລຸນາເລືອກຮູບພາບເພື່ອອັບໂຫລດ</div>';
+                return;
+            }
+
+            gallery.innerHTML = '';
+
+            images.forEach(image => {
+                const card = document.createElement('div');
+                card.className = 'image-card';
+                
+                card.innerHTML = `
+                    <div class="image-wrapper">
+                        <img src="${image.data}" alt="${image.name}">
+                    </div>
+                    <div class="image-name">${image.name}</div>
+                    <button class="delete-button" onclick="deleteImage(${image.id})">ລຶບ</button>
+                `;
+
+                gallery.appendChild(card);
+            });
+        }
+
+        function deleteImage(id) {
+            images = images.filter(img => img.id !== id);
+            displayGallery();
+        }
+
+        // Allow Enter key to upload
+        document.getElementById('fileInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                uploadImages();
+            }
+        });
+
+        // Display initial gallery
+        displayGallery();
+    </script>
+</body>
+</html>

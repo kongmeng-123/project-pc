@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        class stack {
+            constructor() {
+                this.items = [];
+            }
+
+            Push(element) {
+                return this.items.push(element);
+            }
+
+            pop() {
+                return this.items.pop();
+            }
+
+            peek() {
+                return this.items[this.items.length - 1];
+            }
+
+            isEmpty() {
+                return this.items.length === 0;
+            }
+
+            size() {
+                return this.items.length;
+            }
+            display(){
+                console.log(this.items)
+            }
+        }
+        
+        stack.Push(1)
+        stack.display()
+
+        // function main() {
+
+        //     stack.push(10);
+        //     stack.push(20);
+        //     stack.push(30);
+        //     console.log("Stack after pushes:", stack.items);
+
+        //     console.log("Popped item:", stack.pop());
+        //     console.log("Stack after pop:", stack.items);
+
+        //     console.log("Top item:", stack.peek());
+        //     console.log("Is stack empty?", stack.isEmpty());
+        //     console.log("Stack size:", stack.size());
+        // }
+        // main()
+    </script>
+</body>
+
+</html>

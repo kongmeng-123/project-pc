@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Retro Fighter - Sword Edition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+   <div id="game-wrapper">
+      <!-- Main Home Menu -->
+      <h1 style="color: #4ade80; font-size: 40px; margin-bottom: 40px">
+        SWORD FIGHTER
+        <div id="start-overlay">
+      </h1>
+      <button id="start-button" class="menu-btn">START GAME</button>
+        <button id="how-to-btn" class="menu-btn">HOW TO PLAY</button>
+        <p style="margin-top: 20px; font-size: 10px; color: #aaa">
+          DUEL TO THE DEATH
+        </p>
+      </div>
+
+      <!-- How to Play Tutorial Screen -->
+      <div id="tutorial-overlay">
+        <h2 style="color: #3b82f6">HOW TO PLAY</h2>
+        <div class="tutorial-grid">
+          <div class="player-guide">
+            <h3 style="color: #4ade80">PLAYER 1</h3>
+            <div class="key-info">
+              <span class="key-cap">A</span> <span class="key-cap">D</span> -
+              MOVE
+            </div>
+            <div class="key-info"><span class="key-cap">W</span> - JUMP</div>
+            <div class="key-info">
+              <span class="key-cap">SPACE</span> - SWORD ATTACK
+            </div>
+          </div>
+          <div class="player-guide">
+            <h3 style="color: #f87171">PLAYER 2</h3>
+            <div class="key-info">
+              <span class="key-cap">←</span> <span class="key-cap">→</span> -
+              MOVE
+            </div>
+            <div class="key-info"><span class="key-cap">↑</span> - JUMP</div>
+            <div class="key-info">
+              <span class="key-cap">ENTER</span> - SWORD ATTACK
+            </div>
+          </div>
+        </div>
+        <div style="margin-top: 30px; font-size: 12px; line-height: 1.6">
+          Objective: Reduce your opponent's health to 0.<br />
+          If the timer hits 0, the player with more health wins.<br />
+          Defeated players fall to the ground!
+        </div>
+        <button id="back-btn" class="menu-btn">BACK TO MENU</button>
+      </div>
+
+      <div id="ui-layer">
+        <div class="health-bar-container"><div id="playerHealth"></div></div>
+        <div id="timer">60</div>
+        <div class="health-bar-container"><div id="enemyHealth"></div></div>
+      </div>
+
+      <div id="displayText">
+        <span>TIE</span>
+       <button
+          onclick="location.reload()"
+          style="
+            font-size: 14px;
+            padding: 10px;
+            background: white;
+            cursor: pointer;
+            pointer-events: all;
+          "
+        >
+          REMATCH?
+        </button>
+      </div>
+      <canvas id="gameCanvas"></canvas>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/gsap.min.js"></script>
+    <script>
+      
+    </script>
+  </body>
+</html>

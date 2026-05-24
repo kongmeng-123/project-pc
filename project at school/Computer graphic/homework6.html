@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Ultimate Transforming Robot</title>
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #e8e8e8;
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+    }
+    .panel {
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      display: flex;
+      gap: 20px;
+      margin-bottom: 20px;
+      align-items: center;
+    }
+    .control-group { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+    canvas {
+      background: #ffffff;
+      border: 4px solid #333;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+    button {
+      padding: 10px 20px;
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      background: #007bff;
+      color: white;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    button.active { background: #dc3545; }
+    label { font-size: 12px; font-weight: bold; color: #555; }
+  </style>
+</head>
+<body>
+
+  <div class="panel">
+    <div class="control-group">
+      <label>ROBOT COLOR</label>
+      <input type="color" id="colorPicker" value="#4a90e2">
+    </div>
+    
+    <div class="control-group">
+      <label>TRANSFORMATION</label>
+      <input type="range" id="transSlider" min="0" max="60" value="0">
+    </div>
+
+    <div class="control-group">
+      <label>ANIMATION</label>
+      <button id="animBtn" onclick="toggleAnim()">START DANCE</button>
+    </div>
+  </div>
+
+  <canvas id="robotCanvas" width="400" height="500"></canvas>
+
+  <script>
+    const canvas = document.getElementById('robotCanvas');
+    const ctx = canvas.getContext('2d');
+    
+    const colorPicker = document.getElementById('colorPicker');
+    const transSlider = document.getElementById('transSlider');
+    const animBtn = document.getElementById('animBtn');
+
+    let angle = 0;
+    let isAnimating = false;
+
+    function toggleAnim() {
+      isAnimating = !isAnimating;
+      animBtn.textContent = isAnimating ? "STOP DANCE" : "START DANCE";
+      animBtn.classList.toggle('active');
+    }
+
+    function draw() {
+      const bodyColor = colorPicker.value;
+      const trans = parseInt(transSlider.value);
+      
+      // Clear Canvas
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Animation calculations
+      if (isAnimating) angle += 0.05;
+      const bounce = isAnimating ? Math.sin(angle * 4) * 10 : 0;
+      const wave = isAnimating ? Math.sin(angle * 6) * 0.5 : 0;
+
+      // --- DRAWING THE ROBOT ---
+
+      // Head (Moves up with transformation and bounce)
+      ctx.fillStyle = '#bdc3c7';
+      ctx.fillRect(150, 100 - trans + bounce, 100, 80);
+      
+      // Eyes
+      ctx.fillStyle = '#2c3e50';
+      ctx.beginPath();
+      ctx.arc(175, 130 - trans + bounce, 8, 0, Math.PI * 2);
+      ctx.arc(225, 130 - trans + bounce, 8, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Antenna
+      ctx.beginPath();
+      ctx.moveTo(200, 100 - trans + bounce);
+      ctx.lineTo(200, 70 - trans + bounce);
+      ctx.stroke();
+      ctx.fillStyle = isAnimating ? (Math.sin(angle*10) > 0 ? 'red' : 'darkred') : 'red';
+      ctx.beginPath();
+      ctx.arc(200, 65 - trans + bounce, 6, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Body (Grows with transformation)
+      ctx.fillStyle = bodyColor;
+      ctx.fillRect(130, 185 - trans + bounce, 140, 140 + trans);
+
+      // --- ARMS (Using Rotation for Transformation) ---
+      ctx.fillStyle = '#7f8c8d';
+      
+      // Left Arm
+      ctx.save();
+      ctx.translate(130, 200 - trans + bounce); 
+      ctx.rotate(-trans * Math.PI / 180 + wave); // Rotates out as it transforms
+      ctx.fillRect(-40, 0, 40, 100);
+      ctx.restore();
+
+      // Right Arm
+      ctx.save();
+      ctx.translate(270, 200 - trans + bounce);
+      ctx.rotate(trans * Math.PI / 180 - wave); // Rotates out as it transforms
+      ctx.fillRect(0, 0, 40, 100);
+      ctx.restore();
+
+      // Legs
+      ctx.fillStyle = '#34495e';
+      ctx.fillRect(155, 325 + bounce, 35, 90);
+      ctx.fillRect(210, 325 + bounce, 35, 90);
+
+      requestAnimationFrame(draw);
+    }
+
+    draw(); // Kickstart the loop
+  </script>
+</body>
+</html>

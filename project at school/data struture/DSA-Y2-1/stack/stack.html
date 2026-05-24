@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+         alert("manage stack ");
+         let stack = [];
+         while(true){
+            let choice = prompt("enter 1)push 2)pop 3)display 0)exit");
+            if (choice == 1){
+                let data = prompt("enter your value : ")
+                stack.push(data)
+                alert("you pushed"+ data+ "to your stack success")
+            }else if(choice == 2){
+                let pop_value = stack.pop()
+                alert("you pop" + pop_value +" from your stack success")
+            }else if(choice == 3){
+                alert("this is your stack value :" + stack)
+            }else if(choice == 0){
+                break
+            }
+
+         }
+    </script>
+</body>
+</html>

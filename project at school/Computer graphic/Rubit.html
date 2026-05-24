@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ກະຕ່າຍ Canvas ປ່ຽນສີ</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      background: #f7f7f7;
+      margin: 0;
+      padding: 16px;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+      max-width: 520px;
+      width: 100%;
+    }
+    canvas {
+      display: block;
+      width: 480px;
+      height: 300px;
+      border: 1px dashed #ccc;
+      border-radius: 8px;
+      background: #fff;
+    }
+    .controls {
+      margin-top: 12px;
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+    button {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid #222;
+      background: #111;
+      color: #fff;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #222;
+    }
+    .legend {
+      font-size: 12px;
+      color: #666;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <canvas id="rabbitCanvas" width="480" height="300" aria-label="ກະຕ່າຍແບບມິນິມອນ"></canvas>
+    <div class="controls">
+      <button id="toggleColor">ປ່ຽນສີປາ</button>
+    </div>
+    <div class="legend">ສີ: ຂາວດຳ → ສີກາແຟ → ສີແດງອ່ອນ</div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('rabbitCanvas');
+    const ctx = canvas.getContext('2d');
+    const btn = document.getElementById('toggleColor');
+
+    // ລຳດັບສີ: ຂາວດຳ (fill ຂາວ, stroke ດຳ), ກາແຟ, ແດງອ່ອນ
+    const palette = [
+      { fill: '#ffffff', stroke: '#000000', name: 'ຂາວດຳ' },
+      { fill: '#8b5a2b', stroke: '#1a1a1a', name: 'ສີກາແຟ' }, // coffee/brown
+      { fill: '#f28c8c', stroke: '#1a1a1a', name: 'ສີແດງອ່ອນ' } // light red
+    ];
+    let colorIndex = 0;
+
+    function drawRabbit() {
+      const { fill, stroke } = palette[colorIndex];
+
+      // ລ້າງ canvas
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // ຕັ້ງຄ່າສີ
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = stroke;
+      ctx.fillStyle = fill;
+
+      // ໂຄງຮ່າງກາຍ (ຮູບຮ່າງໂຄ້ງຂ້າງ)
+      ctx.beginPath();
+      // ທ້າຍກົ້ນ
+      ctx.moveTo(120, 190);
+      ctx.quadraticCurveTo(180, 170, 100, 100);
+      // ລ່າງທ້ອງ
+      ctx.quadraticCurveTo(190, 180, 280, 200);
+      // ເອົາມາຕໍ່ເຖິງອົງຄໍ
+      ctx.quadraticCurveTo(320, 225, 450, 170);
+      // ສ່ວນຫົວຄ່ອນໂຄ້ງ
+      ctx.quadraticCurveTo(390, 185, 450, 150);
+      ctx.quadraticCurveTo(315, 100, 290, 115);
+      // ກັບໄປຫາຫຼັງ
+      ctx.quadraticCurveTo(200, 140, 210, 150);
+      ctx.quadraticCurveTo(170, 160, 150, 175);
+      ctx.quadraticCurveTo(135, 185, 120, 190);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+
+      // ຕາກົມນ້ອຍ
+      ctx.beginPath();
+      ctx.arc(420, 150, 4, 0, Math.PI * 2);
+      ctx.fillStyle = stroke;
+      ctx.fill();
+
+      // ຫາງສັ້ນ
+      ctx.beginPath();
+      ctx.arc(115, 175, 10, 0, Math.PI * 2);
+      ctx.fillStyle = fill;
+      ctx.fill();
+      ctx.strokeStyle = stroke;
+      ctx.stroke();
+
+      // ຂາທີ່ພັບຢູ່
+      ctx.beginPath();
+      ctx.moveTo(350, 160);
+      ctx.quadraticCurveTo(220, 205, 240, 205);
+      ctx.quadraticCurveTo(265, 228, 350, 160);
+      ctx.stroke();
+
+ 
+    }
+
+    // ເລີ່ມຕົ້ນ
+    drawRabbit();
+
+    // ປ່ຽນສີກະຕ່າຍຕາມ palette
+    btn.addEventListener('click', () => {
+      colorIndex = (colorIndex + 1) % palette.length;
+      drawRabbit();
+      btn.textContent = `ປ່ຽນສີປາ (${palette[colorIndex].name})`;
+    });
+  </script>
+</body>
+</html>

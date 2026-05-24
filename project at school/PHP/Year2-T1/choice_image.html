@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Choose Image Box</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #f0f0f0;
+    }
+
+    .box {
+      width: 200px;
+      height: 200px;
+      border: 2px dashed #999;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .box button {
+      padding: 8px 12px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box" id="box">
+    <button id="chooseBtn">Choose Image</button>
+    <input type="file" id="fileInput" accept="image/*">
+  </div>
+
+  <script>
+    const chooseBtn = document.getElementById("chooseBtn");
+    const fileInput = document.getElementById("fileInput");
+    const box = document.getElementById("box");
+
+    chooseBtn.addEventListener("click", () => {
+      fileInput.click();
+    });
+
+    fileInput.addEventListener("change", () => {
+      const file = fileInput.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          box.style.backgroundImage = `url(${e.target.result})`;
+          chooseBtn.style.display = "none";
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+  </script>
+
+</body>
+</html>

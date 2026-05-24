@@ -1,0 +1,236 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: "Poppins", sans-serif;
+    background-color: #f8f8f8;
+    color: #1a2e1a;
+}
+.banner {
+    background: #4ade80;
+    padding: 12px;
+    text-align: center;
+}
+.banner p {
+    color: white;
+    font-weight: 600;
+    font-size: 18px;
+    letter-spacing: 0.5px;
+}
+.header {
+    background: rgb (247, 255, 247);
+    padding: 1px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+.logo {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+.nav {
+    display: flex;
+    gap: 24px;
+}
+.nav a {
+    text-decoration: none;
+    color: #1a2e1a;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+.nav a:hover {
+    color: #4ade80;
+}
+.phone {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+}
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px 24px;
+}
+.hero-text {
+    text-align: center;
+    margin-bottom: 32px;
+}
+.hero-text p {
+    color: #6b7c6b;
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+.hero-text h1 {
+    color: #4ade80;
+    font-size: 36px;
+    font-weight: 700;
+}
+.content-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    max-width: 1000px;
+    margin: 0 auto;
+    align-items: start;
+}
+.login-form {
+    background: #e8ede8;
+    border-radius: 12px;
+    padding: 32px;
+    max-width: 360px;
+    margin-top: 30px;
+}
+.login-form h2 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 24px;
+}
+.form-group {
+    margin-bottom: 16px;
+}
+.form-group input[type="text"],
+.form-group input[type="password"],
+.form-group input[type="email"] {
+    width: 100%;
+    padding: 14px 16px;
+    border: none;
+    border-radius: 8px;
+    background: #d8dfd8;
+    font-family: "Poppins", sans-serif;
+    font-size: 14px;
+    color: #1a2e1a;
+}
+.form-group input::placeholder {
+    color: #6b7c6b;
+}
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+.checkbox-group label {
+    font-size: 14px;
+    color: #6b7c6b;
+    cursor: pointer;
+}
+.button-group {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+    justify-content: center;
+    width: 100%;
+}
+.btn {
+    flex: 1;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-family: "Poppins", sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+.btn-primary {
+    background: #4ade80;
+    color: white;
+    border: none;
+}
+.btn-primary:hover {
+    background: #258a3e;
+}
+.btn-outline {
+    background: transparent;
+    color: #4ade80;
+    border: 2px solid #4ade80;
+    width: 150px;
+}
+.btn-outline:hover {
+    background: #4ade80;
+    color: white;
+}
+.forgot-link {
+    font-size: 14px;
+    color: #6b7c6b;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+.forgot-link:hover {
+    color: #4ade80;
+}
+.product-showcase {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+.hero-image {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+.hero-image img {
+    width: 100%;
+    height: 256px;
+    object-fit: cover;
+}
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+.product-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: box-shadow 0.3s;
+}
+.product-card:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+.product-card img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+.product-card:hover img {
+    transform: scale(1.05);
+}
+.product-info {
+    padding: 12px;
+    background: #fffbeb;
+    text-align: center;
+}
+.product-info p {
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+.product-info .btn {
+    width: 100%;
+    padding: 8px 16px;
+}
+@media (max-width: 768px) {
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+    .login-form {
+        max-width: 100%;
+    }
+    .nav {
+        display: none;
+    }
+    .hero-text h1 {
+        font-size: 28px;
+    }
+}

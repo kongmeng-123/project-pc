@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fresh Beverage - Special Product Page</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8f8f8;
+            color: #1a2e1a;
+            /* padding: 10px 100px; */
+        }
+
+        /* Banner */
+        .banner {
+            background: linear-gradient(90deg, #4ade80 0%, #45b85c 100%);
+            padding: 12px;
+            text-align: center;
+        }
+
+        .banner p {
+            color: white;
+            font-weight: 600;
+            font-size: 18px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Header */
+        .header {
+            background: rgb(247, 255, 247);
+            padding: 1px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .logo {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+        }
+
+        .nav {
+            display: flex;
+            gap: 24px;
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: #1a2e1a;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav a:hover {
+            color: #4ade80;
+        }
+
+        .phone {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 32px 24px;
+        }
+
+        /* Hero Text */
+        .hero-text {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .hero-text p {
+            color: #6b7c6b;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .hero-text h1 {
+            color: #4ade80;
+            font-size: 36px;
+            font-weight: 700;
+        }
+
+        /* Content Grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            max-width: 1000px;
+            margin: 0 auto;
+            align-items: start;
+        }
+
+        /* Login Form */
+        .login-form {
+            background: #e8ede8;
+            border-radius: 12px;
+            padding: 32px;
+            max-width: 360px;
+            margin-top: 30px;
+        }
+
+        .login-form h2 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="password"] {
+            width: 100%;
+            padding: 14px 16px;
+            border: none;
+            border-radius: 8px;
+            background: #d8dfd8;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            color: #1a2e1a;
+        }
+
+        .form-group input::placeholder {
+            color: #6b7c6b;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .checkbox-group label {
+            font-size: 14px;
+            color: #6b7c6b;
+            cursor: pointer;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: #4ade80;
+            color: white;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background: #258a3e;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #4ade80;
+            border: 2px solid #4ade80;
+            width: 150px;
+        }
+
+        .btn-outline:hover {
+            background: #4ade80;
+            color: white;
+        }
+
+        .forgot-link {
+            font-size: 14px;
+            color: #6b7c6b;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .forgot-link:hover {
+            color: #4ade80;
+        }
+
+        /* Product Showcase */
+        .product-showcase {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .hero-image {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 256px;
+            object-fit: cover;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+        }
+
+        .product-card img {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .product-info {
+            padding: 12px;
+            background: #fffbeb;
+            text-align: center;
+        }
+
+        .product-info p {
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .product-info .btn {
+            width: 100%;
+            padding: 8px 16px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .login-form {
+                max-width: 100%;
+            }
+
+            .nav {
+                display: none;
+            }
+
+            .hero-text h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Banner -->
+    <div class="banner">
+        <p>Everything you want to drink, buy now</p>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <img src="image/water/Logo drink.png" alt="Logo" class="logo">
+            <nav class="nav">
+                <a href="#">Home</a>
+                <a href="#">About us</a>
+                <a href="#">Contract</a>
+            </nav>
+        </div>
+        <div class="phone">
+            <span>📞</span>
+            <span>+856 20 78928459</span>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Hero Text -->
+
+        <!-- Content Grid -->
+        <div class="content-grid">
+            <!-- Login Form -->
+            <div class="login-form">
+                <h2>Login</h2>
+                <form>
+                    <div class="form-group">
+                        <input type="text" placeholder="Name">
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="Email" placeholder="Email">
+                    </div>
+                    <div class="form-group">
+                        <input type="text" placeholder="Gender">
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="password" placeholder="Password">
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="showPassword">
+                        <label for="showPassword">see password</label>
+                    </div>
+                    <div class="button-group">
+                        <a href="#"><button type="button" class="btn btn-outline">Sign up</button></a>
+                        
+                    </div>
+
+                    <!-- <a href="#" class="forgot-link">If you have been account, <a href=""></a></a> -->
+                     <p style=" font-weight: 500;font-size: 14px;">If you have account, <a href="index.html" style="color:#4ade80"><b>Login</b></a></p>
+                </form>
+            </div>
+
+            <!-- Product Showcase -->
+            <div class="product-showcase">
+                <div class="hero-image">
+                    <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=600" alt="Fresh drinks">
+                </div>
+                <div class="products-grid">
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1553530666-ba11a7da3888?w=300" alt="Strawberry Smoothie">
+                        <div class="product-info">
+                            <p>15.000 kip</p>
+                            <button class="btn btn-primary">buy</button>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=300" alt="Mojito">
+                        <div class="product-info">
+                            <p>15.000 kip</p>
+                            <button class="btn btn-primary">buy</button>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1536935338788-846bb9981813?w=300" alt="Blue Lagoon">
+                        <div class="product-info">
+                            <p>15.000 kip</p>
+                            <button class="btn btn-primary">buy</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Toggle password visibility
+        document.getElementById('showPassword').addEventListener('change', function() {
+            const password = document.getElementById('password');
+            password.type = this.checked ? 'text' : 'password';
+        });
+    </script>
+</body>
+</html>

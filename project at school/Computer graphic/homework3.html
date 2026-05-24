@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Canvas Robot Color Modifier</title>
+  <style>
+    body {
+      display: flex;
+      flex-direction: column; /* Stack controls above canvas */
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #f0f0f0;
+      gap: 20px;
+    }
+    .controls {
+      background: white;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    canvas {
+      background: #fff;
+      border: 2px solid #333;
+    }
+    button {
+      padding: 8px 16px;
+      cursor: pointer;
+      background: #333;
+      color: white;
+      border: none;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="controls">
+    <label for="bodyColor">Select Color: </label>
+    <input type="color" id="bodyColor" value="#777777">
+    <button onclick="updateRobot()">Apply Color</button>
+  </div>
+
+  <canvas id="robotCanvas" width="300" height="400"></canvas>
+
+  <script>
+    const canvas = document.getElementById('robotCanvas');
+    const ctx = canvas.getContext('2d');
+    const colorInput = document.getElementById('bodyColor');
+
+    function drawRobot(newColor) {
+      // 1. Clear the canvas first
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Head
+      ctx.fillStyle = '#999';
+      ctx.fillRect(100, 50, 100, 80);
+      
+      // Eyes
+      ctx.fillStyle = '#222';
+      ctx.beginPath();
+      ctx.arc(125, 85, 8, 0, Math.PI * 2);
+      ctx.fill(); // Separated these to avoid path bleeding
+      ctx.beginPath();
+      ctx.arc(175, 85, 8, 0, Math.PI * 2);
+      ctx.fill();
+      
+      // Mouth
+      ctx.fillStyle = '#222';
+      ctx.fillRect(125, 115, 50, 5);
+
+      // Antenna
+      ctx.beginPath();
+      ctx.moveTo(150, 50);
+      ctx.lineTo(150, 30);
+      ctx.strokeStyle = '#444';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(150, 25, 5, 0, Math.PI * 2);
+      ctx.fillStyle = 'red';
+      ctx.fill();
+
+      // Body (MODIFIED TO USE THE INPUT COLOR)
+      ctx.fillStyle = newColor;
+      ctx.fillRect(90, 140, 120, 140);
+
+      // Arms
+      ctx.fillStyle = '#555';
+      ctx.fillRect(50, 150, 40, 100); 
+      ctx.fillRect(210, 150, 40, 100); 
+
+      // Legs
+      ctx.fillStyle = '#666';
+      ctx.fillRect(110, 280, 30, 80); 
+      ctx.fillRect(160, 280, 30, 80); 
+    }
+
+    function updateRobot() {
+      const selectedColor = colorInput.value;
+      drawRobot(selectedColor);
+    }
+
+    // Draw the initial robot
+    drawRobot('#777777');
+  </script>
+</body>
+</html>

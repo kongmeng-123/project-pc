@@ -1,0 +1,102 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* :root {
+
+  --primaryColor:rgba(41, 41, 228, 0.826);
+  --secondaryColor: rgb(53, 202, 53);
+  --dangerColor:red;
+  --white-color: white;
+  --back-color:black;
+
+} */
+
+:root{
+   --primary: 221, 75%, 45%;  /*blue*/
+   --second: 210, 2%, 50%; /*gray*/
+   --danger: 0, 100%, 54% ; /*red*/ --background: oklch(1 0 0); --foreground: oklch(0.145 0 0); --card: oklch(1 0 0); --card-foreground: oklch(0.145 0 0); --popover: oklch(1 0 0); --popover-foreground: oklch(0.145 0 0); --primary-foreground: oklch(0.985 0 0); --secondary: oklch(0.97 0 0); --secondary-foreground: oklch(0.205 0 0); --muted: oklch(0.97 0 0); --muted-foreground: oklch(0.556 0 0); --accent: oklch(0.97 0 0); --accent-foreground: oklch(0.205 0 0); --destructive: oklch(0.577 0.245 27.325); --border: oklch(0.922 0 0); --input: oklch(0.922 0 0); --ring: oklch(0.708 0 0); --chart-1: oklch(0.87 0 0); --chart-2: oklch(0.556 0 0); --chart-3: oklch(0.439 0 0); --chart-4: oklch(0.371 0 0); --chart-5: oklch(0.269 0 0); --radius: 0.625rem; --sidebar: oklch(0.985 0 0); --sidebar-foreground: oklch(0.145 0 0); --sidebar-primary: oklch(0.205 0 0); --sidebar-primary-foreground: oklch(0.985 0 0); --sidebar-accent: oklch(0.97 0 0); --sidebar-accent-foreground: oklch(0.205 0 0); --sidebar-border: oklch(0.922 0 0); --sidebar-ring: oklch(0.708 0 0); 
+}
+
+@theme {
+  --color-primary : hsl(var(--primary));
+  --color-second: hsl(var(--second)) ;
+  --color-danger: hsl(var(--danger)) ;
+
+}
+
+@layer utilities {
+  /* Hide scrollbar for Chrome, Safari, and Opera */
+  .no-scrollbar::-webkit-scrollbar {
+  display: none;
+  }
+  /* Hide scrollbar for IE, Edge, and Firefox */
+  .no-scrollbar {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+  }
+}
+
+@layer components{
+  .list-item{
+    @apply w-full rounded-lg hover:bg-second/20
+  }
+  .list-link {
+    @apply flex h-12 items-center justify-start space-x-2 px-2
+  }
+}
+
+/* 
+
+.light-mode{
+  background-color: var(--white-color);
+  color: var(--back-color);
+}
+
+.dark-mode{
+  background-color: var(--back-color);
+  color: var(--white-color);
+  color: hsl(0, 100%, 50%);
+
+}
+
+.bg-w{
+  background-color: var(--white-color);
+}
+.t-w{
+  color: var(--white-color);
+}
+
+.bg-d{
+  background-color: var(--back-color);
+}
+
+.t-d{
+  color: var(--back-color);
+}
+
+.bg-p-color{
+  background-color: var(--primaryColor);
+
+}
+
+.bg-s-color{
+  background-color: var(--secondaryColor);
+}
+
+.t-p-color{
+  color:var(--primaryColor)
+}
+
+.t-s-color{
+  color:var(--secondaryColor)
+}
+
+.bg-hover:hover{
+  background-color: aliceblue;
+}
+
+ */
+

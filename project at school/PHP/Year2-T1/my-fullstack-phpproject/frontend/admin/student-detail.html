@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ข้อมูลนักเรียน - Kidsoals</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <style>
+      body {
+        background-color: #f4f7f6;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+      /* Sidebar Styling */
+      .sidebar {
+        width: 240px;
+        min-height: 100vh;
+        background: #212529;
+        color: #fff;
+        position: fixed;
+      }
+      .sidebar .nav-link {
+        color: #adb5bd;
+        padding: 12px 20px;
+        border-bottom: 1px solid #2c3136;
+      }
+      .sidebar .nav-link:hover,
+      .sidebar .nav-link.active {
+        color: #fff;
+        background: #2c3136;
+      }
+      .sidebar .nav-link i {
+        margin-right: 10px;
+      }
+      /* Content Area */
+      .main-content {
+        margin-left: 240px;
+        padding: 20px;
+      }
+      .profile-card {
+        background: white;
+        border: 1px solid #dee2e6;
+      }
+      .profile-header {
+        background: #337ab7;
+        color: white;
+        padding: 10px 15px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .profile-img {
+        width: 180px;
+        border: 1px solid #ddd;
+        padding: 5px;
+      }
+      .info-table th {
+        width: 30%;
+        background-color: #f9f9f9;
+        color: #666;
+        font-weight: 500;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sidebar">
+      <div class="p-3 fs-5 border-bottom border-secondary">
+        <i class="bi bi-house-door-fill"></i> Kidsoals
+      </div>
+      <nav class="nav flex-column">
+        <a class="nav-link" href="#"><i class="bi bi-grid-1x2"></i> ภาพรวม</a>
+        <a class="nav-link active" href="#"
+          ><i class="bi bi-people"></i> นักเรียน</a
+        >
+        <a class="nav-link" href="#"><i class="bi bi-list-ul"></i> คอร์ส</a>
+        <a class="nav-link" href="#"
+          ><i class="bi bi-check2-square"></i> ลงทะเบียน</a
+        >
+        <a class="nav-link" href="#"
+          ><i class="bi bi-currency-dollar"></i> ชำระเงิน</a
+        >
+        <a class="nav-link" href="#"
+          ><i class="bi bi-person-badge"></i> พนักงาน</a
+        >
+      </nav>
+    </div>
+
+    <div class="main-content">
+      <div class="d-flex justify-content-end mb-2 text-muted small">
+        <i class="bi bi-person-fill me-1"></i> admin
+        <i class="bi bi-caret-down-fill ms-1"></i>
+      </div>
+
+      <div class="profile-card shadow-sm">
+        <div class="profile-header">
+          <span><i class="bi bi-graph-up me-2"></i>ข้อมูลทั่วไป</span>
+          <div class="btn-group">
+            <button class="btn btn-light btn-sm mx-1">
+              <i class="bi bi-anchor me-1"></i>ลงทะเบียน
+            </button>
+            <button class="btn btn-light btn-sm mx-1">
+              <i class="bi bi-list-task me-1"></i>สอบ
+            </button>
+            <button class="btn btn-light btn-sm mx-1">
+              <i class="bi bi-currency-dollar me-1"></i>ชำระเงิน
+            </button>
+            <button class="btn btn-light btn-sm mx-1">
+              <i class="bi bi-printer me-1"></i>Print
+            </button>
+            <button class="btn btn-light btn-sm mx-1">
+              <i class="bi bi-file-pdf me-1"></i>PDF
+            </button>
+          </div>
+        </div>
+
+        <div class="p-4">
+          <div class="row">
+            <div class="col-md-3 text-center mb-3">
+              <img
+                src="https://i.pinimg.com/736x/26/69/da/2669dab386c1e77a6bcaced39f3bb37a.jpg"
+                alt="Student"
+                class="profile-img img-fluid"
+              />
+            </div>
+
+            <div class="col-md-9">
+              <table class="table table-bordered info-table">
+                <tbody>
+                  <tr>
+                    <th>รหัสนักเรียน</th>
+                    <td>57162</td>
+                  </tr>
+                  <tr>
+                    <th>ชื่อนักเรียน</th>
+                    <td>ด.ช. ชนกฤต โชติชัยธนากร</td>
+                  </tr>
+                  <tr>
+                    <th>ชื่อเล่น</th>
+                    <td>นิวตัน</td>
+                  </tr>
+                  <tr>
+                    <th>อายุ</th>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <th>วันที่สมัคร</th>
+                    <td>0000-00-00</td>
+                  </tr>
+                  <tr>
+                    <th>วันเกิด</th>
+                    <td>14 มค 51</td>
+                  </tr>
+                  <tr>
+                    <th>โรงเรียน</th>
+                    <td>อ.สาริน</td>
+                  </tr>
+                  <tr>
+                    <th>ชั้น</th>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <th>ประวัติการแพ้ยา</th>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <th>ที่อยู่</th>
+                    <td></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
